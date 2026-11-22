@@ -1375,7 +1375,13 @@ private:
         table->verticalHeader()->setVisible(false);
         v->addWidget(table, 1);
 
-        // Table -> cfg -> draft. Guarded so filling the table does not write back.
+        auto* checkRow = new QHBoxLayout;
+        auto* ignoreTimestamp = check(::openbc::i18n::t("options.fc_ignore_timestamp"), &draft_.ignoreModifyTimestamp);
+        auto* byteForByte = check(::openbc::i18n::t("options.fc_byte_for_byte"), &draft_.byteForByte);
+        checkRow->addWidget(ignoreTimestamp);
+        checkRow->addWidget(byteForByte);
+        v->addLayout(checkRow);
+
         auto loading = std::make_shared<bool>(false);
         const auto pushToDraft = [this, cfg, table, fallback, loading]() {
             if (*loading) return;

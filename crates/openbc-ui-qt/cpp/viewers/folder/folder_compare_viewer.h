@@ -961,6 +961,11 @@ public:
     if (!optionsStore_)
       return;
     const AppOptions& options = optionsStore_->options();
+    if (contentsAction_)
+      contentsAction_->setChecked(options.byteForByte);
+    if (timestampsAction_)
+      timestampsAction_->setChecked(options.ignoreModifyTimestamp);
+
     if (options.defaultFolderFilterPreset.isEmpty()) {
       includeFilesText_ = "*.*";
       excludeFilesText_.clear();

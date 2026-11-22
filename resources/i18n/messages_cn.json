@@ -51,6 +51,8 @@
     "options.toolbar_icon_size": "图标大小：",
     "options.toolbar_icon_small": "小 (16 像素)",
     "options.toolbar_moved": "工具栏标签和图标大小现在在“外观 > 工具栏”中设置。",
+    "options.fc_ignore_timestamp": "Ignore timestamps",
+    "options.fc_byte_for_byte": "Byte-for-byte (Hash)",
     "options.toolbar_show_labels": "在工具栏图标下方显示文字标签",
     "tab.home": "主页"
 }

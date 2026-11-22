@@ -203,6 +203,8 @@ struct AppOptions {
     // One-line policy (options/match_policy.h). Empty = the built-in defaults (MD5 for binaries,
     // archives and unknown types; size/timestamp for text and source code).
     QString matchPolicyConfig;
+    bool ignoreModifyTimestamp = false;
+    bool byteForByte = false;
 
     // ---- Binary Compare (binary_compare_options.h) -----------------------------
     binaryopts::ViewMode binaryViewMode = binaryopts::ViewMode::Summary;
@@ -395,6 +397,8 @@ public:
             p.value("ArchiveTypes/JavaBinPath", options_.javaBinPath).toString();
         options_.matchByFileType = p.value("folderCompare/matchByFileType", options_.matchByFileType).toBool();
         options_.matchPolicyConfig = p.value("folderCompare/matchPolicy").toString();
+        options_.ignoreModifyTimestamp = p.value("folderCompare/ignoreModifyTimestamp", options_.ignoreModifyTimestamp).toBool();
+        options_.byteForByte = p.value("folderCompare/byteForByte", options_.byteForByte).toBool();
         matchpolicy::apply(options_.matchByFileType, options_.matchPolicyConfig);
         options_.binaryViewMode = binaryopts::viewMode(&p);
         options_.binaryDemangle = binaryopts::demangle(&p);
@@ -448,6 +452,8 @@ public:
         p.setValue("folderFilters/defaultPreset", options_.defaultFolderFilterPreset);
         p.setValue("folderCompare/matchByFileType", options_.matchByFileType);
         p.setValue("folderCompare/matchPolicy", options_.matchPolicyConfig);
+        p.setValue("folderCompare/ignoreModifyTimestamp", options_.ignoreModifyTimestamp);
+        p.setValue("folderCompare/byteForByte", options_.byteForByte);
         binaryopts::setViewMode(&p, options_.binaryViewMode);
         binaryopts::setDemangle(&p, options_.binaryDemangle);
         binaryopts::setFilters(&p, options_.binaryHideMask);

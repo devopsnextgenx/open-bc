@@ -595,6 +595,8 @@
     "options.fc_note": "Choose how two files with the same name are judged equal. Size / timestamp is fast and reads no file contents (a good fit for text and source code). A hash reads both files and compares a digest (a good fit for binaries, whose timestamps change on every build). Different sizes always count as different.",
     "options.fc_remove": "Remove",
     "options.fc_reset": "Reset to Defaults",
+    "options.fc_ignore_timestamp": "Ignore timestamps",
+    "options.fc_byte_for_byte": "Byte-for-byte (Hash)",
     "options.in_hybrid_mode_a_comparison_uses": "In Hybrid Mode a comparison uses the <b>Virtual Editor</b> when <b>either</b> file is at least this large (or its size cannot be determined), and the <b>Existing Editor</b> otherwise. The default is <b>3 MB</b>. Units are binary: 1 KB = 1024 bytes.",
     "options.include_files": "Include files",
     "options.include_folders": "Include folders",

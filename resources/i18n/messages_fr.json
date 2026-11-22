@@ -54,6 +54,8 @@
     "options.toolbar_icon_small": "Petites (16 px)",
     "options.toolbar_moved": "Les libellés et la taille des icônes se règlent désormais dans Apparence > Barres d'outils.",
     "options.toolbar_show_labels": "Afficher les libellés sous les icônes",
+    "options.fc_ignore_timestamp": "Ignorer les horodatages",
+    "options.fc_byte_for_byte": "Octet par octet (empreinte)",
     "tab.home": "Accueil",
     "tab.home.tooltip": "Accueil d'OpenBC et historique des sessions",
     "text.bytes": "%1 octets",

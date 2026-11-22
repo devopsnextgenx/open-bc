@@ -441,6 +441,8 @@ inline constexpr BuiltinMessage kBuiltinMessages[] = {
     {"options.fc_remove", "Remove"},
     {"options.fc_reset", "Reset to Defaults"},
     {"options.fc_hint", "The first row that lists a file's extension wins. The toolbar toggles in a folder comparison still override this: \"Compare contents\" hashes every file, \"Ignore timestamps\" compares sizes only. Turn matching off to use only those toggles."},
+    {"options.fc_ignore_timestamp", "Ignore timestamps"},
+    {"options.fc_byte_for_byte", "Byte-for-byte (Hash)"},
     {"binary.parsing", "Parsing binaries..."},
     {"binary.version1", "Version 1 (Baseline)"},
     {"binary.version2", "Version 2 (Target)"},
