@@ -131,6 +131,7 @@ private:
     void autoShowRulesForLogs();
     void onModelReady(std::shared_ptr<TextModel> model);
     void applyFont();
+    void adjustFontSize(int amount);
     void updateStatus();
     void updatePreview(quint64 row);
     void updateOverview();
@@ -176,6 +177,7 @@ private:
     QCheckBox* caseBox_ = nullptr;
     VirtualTextEditor* lastFocused_ = nullptr;
     bool syncing_ = false;
+    qreal fontSizeOffset_ = 0;
 
     // write mode / lock icon
     bool writeEnabled_ = false;

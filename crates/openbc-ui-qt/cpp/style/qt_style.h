@@ -1488,6 +1488,10 @@ protected:
 
     painter->save();
     paintRowBackground(painter, rect, odd, selected);
+    if (index.data(kPathRole).toString().isEmpty()) {
+      painter->restore();
+      return;
+    }
     painter->setRenderHint(QPainter::Antialiasing, false);
 
     std::vector<QModelIndex> chain; // root ancestor ... index

@@ -289,6 +289,11 @@ void VirtualTextCompareViewer::buildActions() {
         addAction(a);
         return a;
     };
+    auto* increaseFontAction = make(QString(), QKeySequence(Qt::CTRL | Qt::Key_Plus),
+                                    [this] { adjustFontSize(1); });
+    increaseFontAction->setShortcuts({QKeySequence(Qt::CTRL | Qt::Key_Plus),
+                                      QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Equal)});
+    make(QString(), QKeySequence(Qt::CTRL | Qt::Key_Minus), [this] { adjustFontSize(-1); });
     homeAction_ = toolbar_->addAction(icons::glyph(icons::Glyph::Home), ::openbc::i18n::t("tab.home"));
     sessionsAction_ = toolbar_->addAction(icons::glyph(icons::Glyph::Sessions), ::openbc::i18n::t("common.sessions"));
     toolbar_->addSeparator();
@@ -429,10 +434,26 @@ VirtualTextEditor* VirtualTextCompareViewer::activeEditor() const {
 }
 
 void VirtualTextCompareViewer::applyFont() {
-    const QFont f = TextFont::instance().font();
+    QFont f = TextFont::instance().font();
+    if (fontSizeOffset_ != 0 && f.pointSizeF() > 0) {
+        f.setPointSizeF(qBound(6.0, f.pointSizeF() + fontSizeOffset_, 48.0));
+    }
     left_->setEditorFont(f);
     right_->setEditorFont(f);
     if (preview_) preview_->setPreviewFont(f);  // the strip uses exactly the editors' font and size
+}
+
+void VirtualTextCompareViewer::adjustFontSize(int amount) {
+    const QFont baseFont = TextFont::instance().font();
+    if (baseFont.pointSizeF() <= 0) return;
+    QFont currentFont = baseFont;
+    if (fontSizeOffset_ != 0) {
+        currentFont.setPointSizeF(qBound(6.0, baseFont.pointSizeF() + fontSizeOffset_, 48.0));
+    }
+    const qreal nextSize = qBound(6.0, currentFont.pointSizeF() + amount, 48.0);
+    if (qFuzzyCompare(currentFont.pointSizeF(), nextSize)) return;
+    fontSizeOffset_ = nextSize - baseFont.pointSizeF();
+    applyFont();
 }
 
 void VirtualTextCompareViewer::updateOverview() {

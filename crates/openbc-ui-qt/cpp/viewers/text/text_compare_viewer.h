@@ -17,6 +17,7 @@
 #include <QFileDialog>
 #include <QDateTime>
 #include <QFileInfo>
+#include <QFont>
 #include <QHBoxLayout>
 #include <QInputDialog>
 #include <QKeyEvent>
@@ -658,9 +659,45 @@ private:
         rightInline_ = diffs.second;
     }
 
-    static void setEditorText(LineNumberEditor* editor, const QString& text) {
+    void setEditorText(LineNumberEditor* editor, const QString& text) {
         editor->setPlainText(text);
-        editor->applyEditorFont(TextFont::instance().font());
+        editor->applyEditorFont(currentTextFont());
+    }
+
+    QFont currentTextFont() const {
+        QFont editorFont = TextFont::instance().font();
+        if (fontSizeOffset_ != 0 && editorFont.pointSizeF() > 0) {
+            editorFont.setPointSizeF(qBound(6.0, editorFont.pointSizeF() + fontSizeOffset_, 48.0));
+        }
+        return editorFont;
+    }
+
+    void adjustFontSize(int amount) {
+        const QFont baseFont = TextFont::instance().font();
+        if (baseFont.pointSizeF() <= 0) return;
+        const qreal currentSize = currentTextFont().pointSizeF();
+        const qreal nextSize = qBound(6.0, currentSize + amount, 48.0);
+        if (qFuzzyCompare(currentSize, nextSize)) return;
+        fontSizeOffset_ = nextSize - baseFont.pointSizeF();
+        applyTextFont();
+    }
+
+    void applyTextFont() {
+        const bool wasApplyingProgrammaticUpdate = applyingProgrammaticUpdate_;
+        applyingProgrammaticUpdate_ = true;
+        clearJavaDiffRowHeights();
+        const QFont editorFont = currentTextFont();
+        leftEditor_->applyEditorFont(editorFont);
+        rightEditor_->applyEditorFont(editorFont);
+        if (preview_) preview_->setPreviewFont(editorFont);
+        synchronizeJavaDiffRowHeights();
+        if (!rows_.isEmpty()) {
+            computeDiffSelections(rows_);
+            updateExtraSelections();
+        }
+        leftEditor_->viewport()->update();
+        rightEditor_->viewport()->update();
+        applyingProgrammaticUpdate_ = wasApplyingProgrammaticUpdate;
     }
 
     static QPair<QVector<QVector<CharSegment>>, QVector<QVector<CharSegment>>>
@@ -1076,21 +1113,7 @@ private:
 
         // Font and diff colours come from Tools > Options > Appearance; re-applied on every change.
         TextFont::instance().subscribe(this, [this]() {
-            const bool wasApplyingProgrammaticUpdate = applyingProgrammaticUpdate_;
-            applyingProgrammaticUpdate_ = true;
-            clearJavaDiffRowHeights();
-            const QFont editorFont = TextFont::instance().font();
-            leftEditor_->applyEditorFont(editorFont);
-            rightEditor_->applyEditorFont(editorFont);
-            if (preview_) preview_->setPreviewFont(editorFont);
-            synchronizeJavaDiffRowHeights();
-            if (!rows_.isEmpty()) {
-                computeDiffSelections(rows_);
-                updateExtraSelections();
-            }
-            leftEditor_->viewport()->update();
-            rightEditor_->viewport()->update();
-            applyingProgrammaticUpdate_ = wasApplyingProgrammaticUpdate;
+            applyTextFont();
         });
 
         syntaxStyleMenu_ = new QMenu(::openbc::i18n::t("text.syntax_style"), this);
@@ -1200,6 +1223,19 @@ private:
         redoAction_->setShortcutContext(Qt::WidgetWithChildrenShortcut);
         addAction(undoAction_);
         addAction(redoAction_);
+
+        auto* increaseFontAction = new QAction(this);
+        increaseFontAction->setShortcuts({QKeySequence(Qt::CTRL | Qt::Key_Plus),
+                                          QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Equal)});
+        increaseFontAction->setShortcutContext(Qt::WidgetWithChildrenShortcut);
+        connect(increaseFontAction, &QAction::triggered, this, [this]() { adjustFontSize(1); });
+        addAction(increaseFontAction);
+
+        auto* decreaseFontAction = new QAction(this);
+        decreaseFontAction->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Minus));
+        decreaseFontAction->setShortcutContext(Qt::WidgetWithChildrenShortcut);
+        connect(decreaseFontAction, &QAction::triggered, this, [this]() { adjustFontSize(-1); });
+        addAction(decreaseFontAction);
     }
 
     void connectSignals() {
@@ -2635,6 +2671,7 @@ private:
     QVector<QTextEdit::ExtraSelection> rightDiffSelections_;
 
     bool applyingProgrammaticUpdate_ = false;
+    qreal fontSizeOffset_ = 0;
     bool autoReloadPending_ = false;
     bool leftStructurallyEdited_ = false;
     bool rightStructurallyEdited_ = false;
