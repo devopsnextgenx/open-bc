@@ -1527,7 +1527,7 @@ protected:
         if (next) {
           painter->drawLine(x, top, x, bottom);
         }
-      } else {
+      } else if (!missing || next) {
         painter->drawLine(x, top, x, next ? bottom : mid);
       }
     }
