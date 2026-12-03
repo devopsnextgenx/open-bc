@@ -4,9 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 ### Added
+- Added Ctrl+ +/- to Increase/Descrease font size
 - Added split viewer changes for binary/lib compare
 - Added binary and library compare option for symbols and default MD5 compare for non text files
 ### Fixed
+- Fixed tree missing row leaders.
 - Fixed flatpak issue for cpp_demangle
 - Fixed flatpak packaging for LIEF dependency
 - Fixed log permissions
