@@ -1488,9 +1488,17 @@ protected:
 
     painter->save();
     paintRowBackground(painter, rect, odd, selected);
-    if (index.data(kPathRole).toString().isEmpty()) {
-      painter->restore();
-      return;
+    const bool missing = index.data(kPathRole).toString().isEmpty();
+    bool hasVisibleChildren = false;
+    if (missing && isExpanded(index)) {
+      for (int row = 0; row < model()->rowCount(index); ++row) {
+        const QModelIndex child = model()->index(row, 0, index);
+        if (!isRowHidden(row, index) &&
+            !child.data(kPathRole).toString().isEmpty()) {
+          hasVisibleChildren = true;
+          break;
+        }
+      }
     }
     painter->setRenderHint(QPainter::Antialiasing, false);
 
@@ -1513,7 +1521,7 @@ protected:
 
     // Vertical trunks of every ancestor level that still continues.
     for (int level = 0; level < depth; ++level) {
-      const bool next = hasNextVisibleSibling(chain[level + 1]);
+      const bool next = hasNextVisiblePresentSibling(chain[level + 1]);
       const int x = cx(level);
       if (level < depth - 1) {
         if (next) {
@@ -1522,6 +1530,14 @@ protected:
       } else {
         painter->drawLine(x, top, x, next ? bottom : mid);
       }
+    }
+
+    if (missing) {
+      if (hasVisibleChildren) {
+        painter->drawLine(cx(depth), top, cx(depth), bottom);
+      }
+      painter->restore();
+      return;
     }
 
     const bool expandable = model()->hasChildren(index);
@@ -1552,11 +1568,13 @@ protected:
   }
 
 private:
-  bool hasNextVisibleSibling(const QModelIndex &idx) const {
+  bool hasNextVisiblePresentSibling(const QModelIndex &idx) const {
     const QModelIndex parent = idx.parent();
     const int count = model()->rowCount(parent);
     for (int row = idx.row() + 1; row < count; ++row) {
-      if (!isRowHidden(row, parent)) {
+      const QModelIndex sibling = model()->index(row, 0, parent);
+      if (!isRowHidden(row, parent) &&
+          !sibling.data(kPathRole).toString().isEmpty()) {
         return true;
       }
     }
