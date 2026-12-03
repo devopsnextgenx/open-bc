@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [v1.2.0] - 2026-12-03
 ### Added
 - Added Ctrl+ +/- to Increase/Descrease font size
 - Added split viewer changes for binary/lib compare
