@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Fixed
+- Respect `XDG_CONFIG_HOME` for application configuration and session data.
+
 ## [v1.2.0] - 2026-12-03
 ### Added
 - Added Ctrl+ +/- to Increase/Descrease font size

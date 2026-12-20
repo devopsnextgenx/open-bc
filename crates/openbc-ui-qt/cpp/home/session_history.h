@@ -42,7 +42,8 @@ constexpr int kRecentBucketCount = 5;
 class SessionHistory {
 public:
     static QString rootPath() {
-        return QDir::homePath() + "/.config/open-bc";
+        const QString configHome = qEnvironmentVariable("XDG_CONFIG_HOME");
+        return (configHome.isEmpty() ? QDir::homePath() + "/.config" : configHome) + "/open-bc";
     }
 
     static void record(const QString& kind, const QString& left, const QString& right) {
