@@ -16,7 +16,7 @@ RUN & C:\msys64\usr\bin\bash.exe -lc 'pacman --noconfirm -Syuu'; `
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 # Same package set as the hosted msi job.
-RUN & C:\msys64\usr\bin\bash.exe -lc 'pacman --noconfirm -S --needed git make `
+RUN & C:\msys64\usr\bin\bash.exe -lc 'pacman --noconfirm -S --needed git make perl `
       mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja `
       mingw-w64-ucrt-x86_64-rust mingw-w64-ucrt-x86_64-qt6-base mingw-w64-ucrt-x86_64-qt6-declarative `
       mingw-w64-ucrt-x86_64-qt6-tools mingw-w64-ucrt-x86_64-qt6-multimedia mingw-w64-ucrt-x86_64-openssl `
